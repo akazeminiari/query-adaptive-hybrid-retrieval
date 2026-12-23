@@ -1,0 +1,3 @@
+dataset,n,qrels_path,bm25_ndcg5,dense_only_ndcg5,always_on_hybrid_ndcg5,router11_ndcg5,max_bm25_reproduction_error,max_hybrid_reproduction_error
+SCIDOCS,1000,E:\rag_windows_starter\datasets\scidocs\qrels\test.tsv,0.1252486991376555,0.17736562424106242,0.16563609660294587,0.1529712407961602,8.326672684688674e-17,8.326672684688674e-17
+Android,699,E:\rag_windows_starter\datasets\cqadupstack\android\qrels\test.tsv,0.3646928964880044,0.5072240062434342,0.4775250326565575,0.4150845656643263,8.326672684688674e-17,1.1102230246251565e-16

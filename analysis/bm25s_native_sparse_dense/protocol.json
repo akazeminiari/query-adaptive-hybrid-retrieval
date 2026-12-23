@@ -1,0 +1,48 @@
+{
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu_count": 6,
+  "threads_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "bm25s_method": "lucene",
+  "rrf_k": 10,
+  "topk": 5,
+  "runs": 5,
+  "random_draws": 50000,
+  "seed": 20261109,
+  "training_split": "SciFact train ONLY",
+  "threshold_definition": "OOF median on SciFact (frozen before target evaluation)",
+  "labels": "Dense-only nDCG@5 > native BM25S-only nDCG@5",
+  "timing": "CPU warmed; corpus encoding and index creation excluded; four actually executed routes, including Dense-only without BM25S and Router inference on sparse route",
+  "experiment": "BM25S vs Dense-only source-trained Router-11",
+  "versions": {
+    "bm25s": "0.3.17",
+    "numpy": "2.5.3",
+    "sklearn": "1.9.0",
+    "sentence_transformers": "6.2.0"
+  },
+  "scifact_source": {
+    "N": 647,
+    "positives": 137,
+    "oof_auc": 0.7390296264491197,
+    "threshold": 0.4948066528766197,
+    "margin_oof_auc": 0.7280377844568485,
+    "margin_threshold": 0.5385688526639059,
+    "lexical_index_s": 0.5638334999675862,
+    "embedding_prepare_s": 0.007109199999831617
+  },
+  "SCIDOCS": {
+    "N": 1000,
+    "index_build_s": 2.661837799998466,
+    "embedding_prepare_s": 0.006870600045658648
+  },
+  "Android": {
+    "N": 699,
+    "index_build_s": 1.2218784000142477,
+    "embedding_prepare_s": 0.007581699988804758
+  }
+}

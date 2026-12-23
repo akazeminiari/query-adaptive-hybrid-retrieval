@@ -1,0 +1,45 @@
+{
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu_count": 6,
+  "threads_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "bm25s_method": "lucene",
+  "rrf_k": 10,
+  "topk": 5,
+  "runs": 5,
+  "random_draws": 50000,
+  "seed": 20261109,
+  "training_split": "SciFact train ONLY",
+  "threshold_definition": "OOF median on SciFact",
+  "labels": "(native BM25S + dense RRF nDCG@5) > native BM25S nDCG@5",
+  "timing": "CPU warmed; corpus encoding and index creation excluded; includes online query encode, matrix scoring, and retrieval",
+  "versions": {
+    "bm25s": "0.3.17",
+    "numpy": "2.5.3",
+    "sklearn": "1.9.0",
+    "sentence_transformers": "6.2.0"
+  },
+  "scifact_source": {
+    "N": 647,
+    "positives": 123,
+    "oof_auc": 0.7276888226897535,
+    "threshold": 0.4864397852985898,
+    "lexical_index_s": 0.5195510999765247,
+    "embedding_prepare_s": 308.8848616000032
+  },
+  "SCIDOCS": {
+    "N": 1000,
+    "index_build_s": 2.2191140999784693,
+    "embedding_prepare_s": 1381.0631971000112
+  },
+  "Android": {
+    "N": 699,
+    "index_build_s": 1.1858552999910899,
+    "embedding_prepare_s": 808.0176469000289
+  }
+}

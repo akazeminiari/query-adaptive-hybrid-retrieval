@@ -1,0 +1,15 @@
+Use the following ONLY AFTER public v1.1.0 AND its Zenodo record have been verified:
+
+Data availability. The BEIR benchmark collections and the pretrained encoder are obtainable
+from their original providers. The source training records, query-level effectiveness results,
+BM25S-native sparse/dense outputs, single-feature and gradient-boosting comparisons, RRF
+sensitivity analyses, and run-level online CPU timings are deposited in version v1.1.0 of the
+project repository (https://github.com/akazeminiari/query-adaptive-hybrid-retrieval/releases/tag/v1.1.0)
+and its permanent Zenodo archive ([INSERT VERIFIED VERSION DOI]). The underlying BEIR corpora
+and pretrained model weights are not redistributed in this archive. The missing SciFact OOF and
+per-query latency component files, if still absent, should be disclosed rather than implied present.
+
+Code availability. Analysis and retrieval scripts required to reproduce the reported
+BM25S-native and archived diagnostic comparisons are provided in the version v1.1.0 GitHub
+release and accompanying Zenodo deposit ([INSERT VERIFIED VERSION DOI]), subject to the
+specified external BEIR datasets and model dependencies.

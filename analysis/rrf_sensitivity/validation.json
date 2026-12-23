@@ -1,0 +1,10 @@
+{
+  "n": 647,
+  "max_bm25_ndcg_abs_error": 0.0,
+  "max_hybrid_ndcg_abs_error": 0.0,
+  "bm25_mismatches": 0,
+  "hybrid_mismatches": 0,
+  "label_mismatches": 0,
+  "tolerance": 1e-05,
+  "strict_validation_passed": true
+}

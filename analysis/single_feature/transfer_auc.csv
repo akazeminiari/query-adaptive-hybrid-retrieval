@@ -1,0 +1,3 @@
+dataset,rule,queries,positive_gain_queries,positive_fraction,roc_auc
+SCIDOCS,docid,1000,308,0.308,0.5229337136851587
+Android,docid,699,224,0.32045779685264664,0.6155639097744361
