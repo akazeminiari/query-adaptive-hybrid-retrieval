@@ -1,6 +1,6 @@
 # Verification scope and reference release
 
-**Reference for the corrected archive:** v1.1.2 (release pending). GitHub v1.1.1 is already published. The v1.1.2 correction updates integrity metadata and documentation; earlier tagged snapshots remain unchanged. Cite the new version-specific Zenodo DOI only after the v1.1.2 archive is published and verified.
+**Reference for the corrected archive:** GitHub release v1.1.2, published on 23 December 2026. This release updates integrity metadata and documentation; earlier tagged snapshots remain unchanged. When citing the Zenodo archive, check that the version-specific DOI resolves to the v1.1.2 record.
 
 ## Verified from archived result tables
 
