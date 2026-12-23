@@ -1,69 +1,43 @@
-# Query-Adaptive Retrieval — v1.1.0 reproducibility overlay (candidate)
+# Query-adaptive retrieval: reproducibility materials (v1.1.1)
 
-**STATUS: PREPARED LOCALLY; NOT A PUBLISHED GITHUB RELEASE OR ZENODO DEPOSIT.**
+This repository contains source-domain SciFact training records, original query-level retrieval outputs, and post-review analyses of query-adaptive sparse, dense-only, and shallow-RRF hybrid retrieval. Its versioned GitHub Releases and corresponding Zenodo archives provide immutable snapshots.
 
-This package is an **overlay** to the existing public project repository:
-https://github.com/akazeminiari/query-adaptive-hybrid-retrieval
+## Scope of the v1.1.1 release
 
-It contains new experimental source code, per-query evaluation data, run-level CPU measurements,
-post-hoc audits, and analysis tables for the diagnostic manuscript.
-The original `data/scifact/router_train_enriched.csv`, original source scripts, license and
-`CITATION.cff` remain in the parent repository; clone that repository and copy this overlay
-into its root before publishing a tagged snapshot.
+- `analysis/bm25s_native_sparse_dense/`: BM25S-native, SciFact-trained BM25S/Dense-only routing; SCIDOCS and Android query-level effectiveness, five-run warmed latency summaries, and recorded protocol.
+- `analysis/bm25s_native_hybrid/`: BM25S-native BM25S/Hybrid study; **summary effectiveness, run-level latency, and protocol only**. The original per-query results of this experiment are **not present** in the archived package; do not claim to reproduce its per-query metrics from these files.
+- `analysis/single_feature/`: Dense-only and source-trained one-feature baselines; retrospective budget matching and paired bootstrap comparisons.
+- `analysis/gbdt/`: exploratory nonlinear baseline outputs.
+- `analysis/rrf_sensitivity/`: RRF tie, label, and domain-transfer sensitivity analyses.
+- `analysis/audits/`: matched-budget comparison of the BM25S/Dense Router and BM25-margin and checks on effectiveness/latency summaries.
+- `analysis/scripts/`: analysis and experiment scripts; see the provenance note below.
 
-## Main experiments and provenance
+These are experimental records and reproduction aids, **not a claim of independent end-to-end reproduction** of all original experiments. The BEIR corpora and encoder weights are obtained from their original providers, not redistributed here.
 
-- `analysis/bm25s_native_sparse_dense/`: **BM25S-native BM25S vs Dense-only** policy, source-trained on SciFact;
-  1000 SCIDOCS / 699 Android query rows, five run-level latency files, summary tables and protocol.
-- `analysis/bm25s_native_hybrid/`: preceding BM25S-native **BM25S vs RRF Hybrid** experiment;
-  distinguish its policies from sparse/dense experiment by the parent folder.
-- `analysis/single_feature/`: eleven frozen-source one-feature routers, Dense-only nDCG,
-  and 20,000-draw paired bootstrap summaries; retrospective budget matching is NOT deployable.
-- `analysis/gbdt/`: source-trained gradient-boosting diagnostic baseline outputs.
-- `analysis/rrf_sensitivity/`: RRF tie-breaking, source-label and transfer audits.
-- `analysis/audits/`: independent per-query checks and paired bootstrap of BM25-margin.
+## Main experimental protocol
 
-## Reproduction of BM25S/Dense experiment (requires external BEIR datasets and encoder)
+The principal post-review experiment compares BM25S-only and dense-only retrieval using a query router trained on **SciFact alone** (647 queries). It uses eleven lexical features, labels derived from whether dense-only nDCG@5 exceeds BM25S-only nDCG@5, and a source-only out-of-fold median threshold. SCIDOCS and CQADupstack–Android are held-out evaluation collections. Source-trained margin-only routing and matched-budget random allocation are baselines. The CPU timing runs use warmed models and exclude indexing and corpus embedding creation. `embedding_prepare_s` near 0.007 s in the sparse/dense protocol measures loading cached embeddings, not fresh document encoding.
 
-Dependencies: Python 3.13, numpy, pandas, scipy, scikit-learn, bm25s, beir,
-sentence-transformers. Recorded execution package versions appear in the appropriate
-`protocol.json` files; version compatibility with a clean install has not been tested.
+## Reproduction and checks
+
+Example on Windows PowerShell, with suitable dependencies and original BEIR datasets:
 
 ```powershell
-$env:NATIVE_ROUTER_THREADS="1"
+$env:NATIVE_ROUTER_THREADS = "1"
 python analysis/scripts/bm25s_native_sparse_dense_router.py --root . --runs 5 --draws 50000 --download
 python analysis/scripts/audit_sparse_dense_final.py --results .\bm25s_native_sparse_dense_results
+python verify_release.py
 ```
 
-The study uses `data/scifact/router_train_enriched.csv` from the parent repository.
-The script downloads BEIR corpora only if `--download` is specified.
-Model: `sentence-transformers/all-MiniLM-L6-v2`, BM25S Lucene, SciFact-only
-OOF median threshold, with NO target-trained threshold.
-Run on your own machine: processor/cache, encoder download, and thread scheduling can differ.
+The archived scripts are supplied for research use. **Matching SHA-256 checksums establishes file integrity, not that a specific script revision generated an existing CSV.** Authors should separately validate script-to-output provenance against their run records before asserting full executable reproducibility.
 
-## Audit of this bundle
+## Known limitations
 
-Run `python verify_release.py` from this overlay directory. The verification
-recomputes SHA-256 fingerprints and consistency checks on supplied summary/per-query tables.
-The archive is NOT a substitute for independently rerunning BEIR retrieval and latency.
+- The BM25S-native **BM25/Hybrid** folder does not contain its per-query output, so only archived summary-level evidence is available for that experiment.
+- Exact SciFact OOF and per-query latency component traces from the final BM25S/Dense run are not included in this archive.
+- Full corpus embedding encoding, CPU model/cache details and deterministic end-to-end reproduction have not been independently verified across environments.
+- Retrospective top-K matching is an exploratory analysis, not a deployable source-only routing threshold.
 
-## Important missing outputs
+## Citation
 
-The exact `scifact_oof.csv`, `scifact_sparse_dense_training_queries.csv`,
-and `*_direct_latency_components_per_query.csv` outputs from the final native sparse/dense
-run were **not provided to this package**. Likewise, complete final-run dense encoder
-checkpoint revision, dependency lockfile, and low-level CPU telemetry were not provided.
-Their omission must be disclosed; the published code can regenerate these on the original
-input data, but this prepared overlay does not certify bitwise reproduction.
-
-Embedding preparation values near 0.007 seconds reflect cached embedding loading,
-not fresh encoding of the entire document corpus. Offline embedding/index construction
-is excluded from online query latency.
-
-No benchmark corpus or pre-trained model weights are redistributed here.
-
-## Versioning and citation
-
-Do not cite `v1.1.0` or a Zenodo DOI until both are actually published and verified.
-Use the exact version-specific Zenodo DOI after the archive record is public.
-The parent repository's LICENSE and CITATION.cff apply, subject to authors' review.
+Cite the version-specific DOI shown on the **v1.1.1 Zenodo record**, after that release is published. GitHub release URL: https://github.com/akazeminiari/query-adaptive-hybrid-retrieval/releases/tag/v1.1.1 . For archival metadata consult `CITATION.cff`. Earlier v1.1.0 and v1.0.1 releases are unchanged snapshots.

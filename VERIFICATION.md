@@ -1,50 +1,21 @@
-# Reproducibility Verification
+# Verification scope and reference release
 
-## Reference Release
+**Reference candidate:** v1.1.1; the corresponding GitHub tag and Zenodo version-specific DOI must be confirmed after publication. The prior v1.1.0 release is immutable and still contains its original metadata.
 
-GitHub release: v1.0.0
+## Verified from archived result tables
 
-## Archived Statistical Analysis
+The BM25S-native sparse/dense archive contains SCIDOCS (1,000 queries) and CQADupstack–Android (699 queries) per-query results, including fixed source-only router assignments (684 and 230 dense calls, respectively), and five-run warmed online CPU latency summaries. These results permit the descriptive and matched-budget Monte Carlo comparisons stated in the manuscript to be recalculated; they do not prove that an independent execution of the full retrieval pipeline will reproduce the same outputs.
 
-The archived query-level outputs support fixed-budget
-random-allocation analysis for SCIDOCS and
-CQADupstack-Android.
+The archive also contains original BM25/Hybrid outputs and sensitivity and comparator analyses as documented in `README_REPRODUCIBILITY_v1.1.0.md`.
 
-The statistical reproduction script is:
+## Missing or incomplete provenance
 
-`src/reproduce_allocation.py`
+- BM25S-native BM25/Hybrid per-query output is **not archived**; its summary means and latency records are available.
+- Exact SciFact OOF traces and native sparse/dense query-component timings are absent.
+- The relation between every archived Python script revision and the exact production run that created each CSV must be independently checked; checksum verification is only a file-integrity test.
+- CPU `os.cpu_count()` reported six logical units in the supplied protocol while Ryzen 5 8400F nominally supports twelve threads; hardware-level cause was not established.
+- Corrected historical ArguAna same-ID evaluations must not be presented as prespecified confirmatory evidence.
 
-It uses 50,000 random allocations per dataset and
-applies Holm correction across the two comparisons.
+## Integrity checks
 
-### Reported Results
-
-| Dataset | Queries | Dense calls | Raw p | Holm p |
-|---|---:|---:|---:|---:|
-| SCIDOCS | 1000 | 654 | 0.201096 | 0.201096 |
-| CQADupstack-Android | 699 | 227 | 0.001320 | 0.002640 |
-
-These results concern statistical reproduction from
-archived per-query outputs, not complete reruns of
-the retrieval pipeline.
-
-## Remaining Verification Work
-
-- Full retrieval pipeline execution on TREC-COVID
-- SciFact feature reconstruction from the BEIR corpus
-- Independent reproduction of CPU latency experiments
-- Verification of historical ArguAna audit artifacts
-- Dependency-version and environment validation
-
-## Protocol Limitations
-
-Historical ArguAna results include an invalid
-same-ID query-document matching protocol.
-They are retained for auditability only and are
-not confirmatory benchmark-compliant evidence.
-
-## Scope
-
-This repository supports partial reproducibility.
-Complete end-to-end reproduction of all reported
-experiments has not been established.
+`python verify_release.py` checks repository file integrity and available numerical consistency. Keep the generated `CHECKSUMS_SHA256.txt` synchronized with the bytes **actually tracked in Git**; validate it on a fresh clone of the exact release commit. If existing hashes do not match Git-tracked scripts, do not assert success until provenance is reviewed and the checksums have been regenerated from the accepted source revisions.
