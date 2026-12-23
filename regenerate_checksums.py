@@ -1,3 +1,9 @@
+#!/usr/bin/env python3
+"""Generate and verify SHA-256 for final GitHub release candidates.
+
+Run inside a clean working tree after checking the provenance of the nine analysis/scripts
+files against the versions originally used for generating the experiment outputs.
+"""
 from pathlib import Path
 import hashlib,sys
 ROOT=Path(__file__).resolve().parent

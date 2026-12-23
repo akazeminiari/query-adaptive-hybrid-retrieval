@@ -1,3 +1,9 @@
+#!/usr/bin/env python3
+"""Independent post-hoc audit of BM25S-native BM25/Dense experiment.
+Run in the generated bm25s_native_sparse_dense_results directory:
+ python audit_sparse_dense_final.py --results bm25s_native_sparse_dense_results
+This script does NOT train models or rerun retrieval.
+"""
 from pathlib import Path
 import argparse
 import json

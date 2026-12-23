@@ -1,3 +1,21 @@
+#!/usr/bin/env python3
+"""Post-hoc SciFact label-tie retraining / cross-domain transfer audit.
+
+Re-train three logistic Router-11 models, changing ONLY the SciFact label
+(document ID, BM25-priority, or dense-priority RRF tie breaking).
+
+Required local files:
+  data/scifact/router_train_enriched.csv
+  scifact_tie_results/per_query_validation_and_sensitivity.csv
+  results/scidocs_per_query.csv
+  results/cqadupstack_android_per_query.csv
+  rrf_tie_results/per_query.csv
+
+Do not interpret this as a preregistered or causal test. The frozen source
+threshold is selected only from 5-fold SciFact out-of-fold probabilities.
+No targets are used to fit the model or select its threshold. Matched K is
+reported separately as retrospective budget normalization, NOT deployment.
+"""
 import argparse
 import ast
 import json

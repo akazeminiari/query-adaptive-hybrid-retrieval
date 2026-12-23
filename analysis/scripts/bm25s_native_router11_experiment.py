@@ -1,3 +1,14 @@
+#!/usr/bin/env python3
+"""BM25S-native Router-11: source-only SciFact training and direct CPU evaluation.
+
+Requires Python 3.10+, bm25s, beir, sentence-transformers, numpy, pandas,
+scipy, scikit-learn. All training labels, features and threshold come from
+BM25S retrieval on SciFact, NOT from the old rank_bm25-derived archive.
+
+Conventions: Lucene BM25S (default explicit), no stemming/stopword removal;
+regex-normalized lowercase text, RRF k=10 / input depth 5 / docid tie breaks.
+Corpus embeddings computed once and excluded from online query latency.
+"""
 import argparse
 import csv
 import hashlib

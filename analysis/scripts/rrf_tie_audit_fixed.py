@@ -1,3 +1,12 @@
+#!/usr/bin/env python3
+"""Audit RRF top-5 tie sensitivity from archived per-query CSVs and BEIR qrels.
+
+Run from repository root, with downloaded BEIR datasets in datasets/:
+ python rrf_tie_audit.py --root . --datasets-dir datasets --repeats 200
+
+Outputs summary.csv, per_query.csv, random_repeats.csv under --outdir.
+No retriever is rerun; training labels and frozen router decisions are unchanged.
+"""
 import argparse
 import ast
 import csv

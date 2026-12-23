@@ -1,3 +1,9 @@
+#!/usr/bin/env python3
+"""SciFact train-label sensitivity to RRF tie breaking.
+
+Reconstructs source retrieval rankings; validates against archived nDCG first.
+Does not claim that the regenerated retrieval is identical without validation.
+"""
 import argparse
 import csv
 import json

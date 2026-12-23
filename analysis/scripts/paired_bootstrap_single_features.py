@@ -1,3 +1,8 @@
+#!/usr/bin/env python3
+"""Paired query bootstrap for frozen single-feature policies and retrospective target-matched-K.
+Inputs are local archival CSVs. Does not retune frozen source-only models.
+All differences are Router-11 MINUS baseline. Percentile CIs are exploratory.
+"""
 import argparse
 from pathlib import Path
 import numpy as np

@@ -1,3 +1,8 @@
+#!/usr/bin/env python3
+"""Source-only one-feature baselines, transfer ROC-AUC and dense-only retrieval.
+Run from the project directory containing data/scifact/, results/ and datasets/.
+Exploratory sensitivity study. Does not retune feature directions or thresholds on targets.
+"""
 import argparse
 import ast
 import csv

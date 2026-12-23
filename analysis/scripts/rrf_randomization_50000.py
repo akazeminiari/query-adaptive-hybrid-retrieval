@@ -1,3 +1,19 @@
+#!/usr/bin/env python3
+"""Six exploratory fixed-K random-allocation tests for RRF tie policies.
+
+Consumes rrf_tie_results/per_query.csv from rrf_tie_audit_fixed.py.
+No qrels or retriever rerun needed once that audit completed successfully.
+
+For each of SCIDOCS and Android, and each deterministic tie policy
+(docid, bm25, dense), perform 50,000 Monte Carlo allocations without
+replacement with exactly K dense calls. Test statistic = observed routed
+mean nDCG@5, with the original router decisions held fixed. The one-sided
+p-value is (1 + #random scores >= observed - 1e-14)/(draws + 1).
+
+Reports raw p, Holm across all six exploratory tests, and Holm within
+three policies per dataset. These post hoc results DO NOT replace the
+original two-dataset confirmatory test family.
+"""
 import argparse
 from pathlib import Path
 import numpy as np
