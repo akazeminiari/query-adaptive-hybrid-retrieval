@@ -1,8 +1,8 @@
-# Query-adaptive retrieval: reproducibility materials (v1.1.1)
+# Query-adaptive retrieval: reproducibility materials (v1.1.2)
 
 This repository contains source-domain SciFact training records, original query-level retrieval outputs, and post-review analyses of query-adaptive sparse, dense-only, and shallow-RRF hybrid retrieval. Its versioned GitHub Releases and corresponding Zenodo archives provide immutable snapshots.
 
-## Scope of the v1.1.1 release
+## Scope of the v1.1.2 correction release
 
 - `analysis/bm25s_native_sparse_dense/`: BM25S-native, SciFact-trained BM25S/Dense-only routing; SCIDOCS and Android query-level effectiveness, five-run warmed latency summaries, and recorded protocol.
 - `analysis/bm25s_native_hybrid/`: BM25S-native BM25S/Hybrid study; **summary effectiveness, run-level latency, and protocol only**. The original per-query results of this experiment are **not present** in the archived package; do not claim to reproduce its per-query metrics from these files.
@@ -40,4 +40,4 @@ The archived scripts are supplied for research use. **Matching SHA-256 checksums
 
 ## Citation
 
-Cite the version-specific DOI shown on the **v1.1.1 Zenodo record**, after that release is published. GitHub release URL: https://github.com/akazeminiari/query-adaptive-hybrid-retrieval/releases/tag/v1.1.1 . For archival metadata consult `CITATION.cff`. Earlier v1.1.0 and v1.0.1 releases are unchanged snapshots.
+The **v1.1.1** GitHub release is public and has its own archival record. The forthcoming **v1.1.2** release corrects the integrity checksum and documentation without changing the reported numerical results. After v1.1.2 is published and its Zenodo record is independently checked, cite the version-specific DOI of v1.1.2 (not a DOI copied from an earlier version). See `CITATION.cff`. All older release tags remain unchanged.
