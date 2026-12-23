@@ -27,4 +27,4 @@ The BEIR collections and pretrained encoder are from their original sources; the
 
 ## Versioned citations
 
-Cite a **version-specific Zenodo DOI** matching the GitHub release whose data you used. The v1.1.1 release is intended to correct metadata and archive integrity relative to the frozen v1.1.0 snapshot; do not cite v1.1.1 until its Zenodo record is live and checked.
+Cite a **version-specific Zenodo DOI** matching the GitHub release whose data you used. The v1.1.1 release corrected metadata and script provenance relative to the frozen v1.1.0 snapshot. The planned v1.1.2 correction updates the final checksum and documentation. Cite the version-specific DOI of the exact archived release used; verify the Zenodo record before citing v1.1.2.
