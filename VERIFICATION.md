@@ -1,6 +1,6 @@
 # Verification scope and reference release
 
-**Reference candidate:** v1.1.1; the corresponding GitHub tag and Zenodo version-specific DOI must be confirmed after publication. The prior v1.1.0 release is immutable and still contains its original metadata.
+**Reference for the corrected archive:** v1.1.2 (release pending). GitHub v1.1.1 is already published. The v1.1.2 correction updates integrity metadata and documentation; earlier tagged snapshots remain unchanged. Cite the new version-specific Zenodo DOI only after the v1.1.2 archive is published and verified.
 
 ## Verified from archived result tables
 
