@@ -40,4 +40,4 @@ The archived scripts are supplied for research use. **Matching SHA-256 checksums
 
 ## Citation
 
-The **v1.1.1** GitHub release is public and has its own archival record. The forthcoming **v1.1.2** release corrects the integrity checksum and documentation without changing the reported numerical results. After v1.1.2 is published and its Zenodo record is independently checked, cite the version-specific DOI of v1.1.2 (not a DOI copied from an earlier version). See `CITATION.cff`. All older release tags remain unchanged.
+The **v1.1.2** GitHub release is published: https://github.com/akazeminiari/query-adaptive-hybrid-retrieval/releases/tag/v1.1.2 . It corrects the integrity checksum and documentation without changing the reported numerical results. The reported Zenodo DOI is https://doi.org/10.5281/zenodo.25561509 ; verify its record and matching version before relying on that DOI for citation. See `CITATION.cff`. Earlier tagged releases remain unchanged.
